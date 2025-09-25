@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Expenses";
+}
+@model List<SpendWise.Models.Expence>
+<div class="text-center">
+    <h1 class="display-4">Expenses</h1>
+    <table class="table">
+        <thead> 
+            <tr>
+                <th>Id</th>
+                <th>Value</th>
+                <th>Description</th>
+                <th>Actions</th>
+			</tr>
+        </thead>
+        <tbody>
+            @foreach (var Expence in Model)
+            {
+                <tr>
+                    <td>@Expence.Id</td>
+                    <td>@Expence.value</td>
+                    <td>@Expence.Description</td>
+                    <td>
+                        <a asp-action="CreateEditExpense" asp-route-id="@Expence.Id" class="btn btn-sm btn-secondary">Edit</a>
+                        <a asp-action="DeleteExpense" asp-route-id="@Expence.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+			}
+        </tbody>
+    </table>
+
+</div>
